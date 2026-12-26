@@ -107,7 +107,10 @@ jobs:
             codesign --force --entitlements packaging/macos/entitlements.plist --sign - "$app"
           fi
           mkdir "$RUNNER_TEMP/dmg"; cp -R "$app" "$RUNNER_TEMP/dmg/"; ln -s /Applications "$RUNNER_TEMP/dmg/Applications"
-          hdiutil create -volname Venhall -srcfolder "$RUNNER_TEMP/dmg" -ov -format UDZO "$dmg"
+          # hdiutil kendi hesapladığı boyutta bazen "No space left" verir; pay bırakılır.
+          df -h "$RUNNER_TEMP"; du -sm "$RUNNER_TEMP/dmg"
+          size=$(( $(du -sm "$RUNNER_TEMP/dmg" | cut -f1) * 5 / 4 + 50 ))
+          hdiutil create -volname Venhall -srcfolder "$RUNNER_TEMP/dmg" -fs HFS+ -size "${size}m" -ov -format UDZO "$dmg"
           if $signed; then
             codesign --timestamp --sign "$IDENTITY" "$dmg"
             notarize "$dmg"
