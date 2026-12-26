@@ -457,8 +457,10 @@ impl Shell {
     pub fn clear_thumbnails(&mut self, cx: &mut Context<Self>) {
         self.call.picker_task = None;
         for (_, picture) in self.call.thumbnails.drain() {
-            if let Picture::Image(image) = picture {
-                cx.drop_image(image, None);
+            match picture {
+                Picture::Image(image) => cx.drop_image(image, None),
+                #[cfg(target_os = "macos")]
+                Picture::Surface(_) => {}
             }
         }
     }
