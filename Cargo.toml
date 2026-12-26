@@ -1,0 +1,24 @@
+[workspace]
+resolver = "2"
+members = ["crates/app", "crates/client", "crates/dsp", "crates/dsp-wasm", "crates/voice"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[profile.dev]
+debug = "line-tables-only"
+[profile.dev.package."*"]
+debug = false
+opt-level = 2
+
+# Ses işleme geliştirme derlemesinde de gerçek zamana yetişsin.
+[profile.dev.package.venhall-dsp]
+opt-level = 3
+[profile.dev.package.venhall-voice]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+strip = true

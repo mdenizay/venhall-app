@@ -1,0 +1,26 @@
+name = "venhall"
+productName = "Venhall"
+identifier = "com.venhall.app"
+version = "0.1.0"
+description = "Venhall sesli sohbet"
+homepage = "https://venhall.com"
+publisher = "Venhall"
+copyright = "© 2026 Venhall"
+category = "SocialNetworking"
+licenseFile = "../LICENSE"
+outDir = "../dist"
+binariesDir = "../dist/bin"
+icons = ["icons/icon.icns", "icons/icon.ico", "icons/icon.png"]
+
+[[binaries]]
+path = "venhall"
+main = true
+
+[macos]
+minimumSystemVersion = "12.3"
+entitlements = "macos/entitlements.plist"
+infoPlistPath = "macos/Info.plist"
+
+[nsis]
+installMode = "currentUser"
+languages = ["Turkish", "English"]
